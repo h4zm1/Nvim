@@ -1,10 +1,28 @@
+local function smart_next_buffer()
+  -- Get current buffer number before switching
+  local current_buf = vim.api.nvim_get_current_buf()
+
+  -- Switch to next buffer
+  vim.cmd("BufferLineCycleNext")
+
+  -- Get new buffer number after switching
+  local new_buf = vim.api.nvim_get_current_buf()
+
+  -- Check if the new buffer is open in any other windows
+  local wins = vim.fn.win_findbuf(new_buf)
+  if #wins > 1 then
+    -- If it is, switch again
+    smart_next_buffer()
+  end
+end
 return {
   "akinsho/bufferline.nvim",
   event = "VeryLazy",
   keys = {
 
     -- { "<C-²>", "<Cmd>BufferLineTogglePin<CR>", desc = "Next tab" },
-    { "<Tab>", "<Cmd>BufferLineCycleNext<CR>", desc = "Next tab" },
+    -- { "<Tab>", "<Cmd>BufferLineCycleNext<CR>", desc = "Next tab" },
+    { "<Tab>", smart_next_buffer, desc = "Next tab" },
     { "<S-Tab>", "<Cmd>BufferLineCyclePrev<CR>", desc = "Prev tab" },
   },
   opts = {
@@ -79,7 +97,7 @@ return {
       close_button = {},
       close_button_visible = {
         -- fg = "#fcb",
-        bg = "#000000",
+        bg = "#470500",
       },
       close_button_selected = {
         fg = "#ff4444",
@@ -89,7 +107,8 @@ return {
       },
       buffer_visible = {
         -- fg = "#03fc62",
-        bg = "#000000",
+        -- bg = "#000000",
+        bg = "#470500",
       },
       buffer_selected = {
         fg = "#FFFFFF",
@@ -182,6 +201,7 @@ return {
       },
       warning_visible = {
         fg = "#ffae44",
+        bg = "#470500",
         bold = true,
       },
       warning_selected = {
@@ -193,7 +213,8 @@ return {
         fg = "#ffae44",
       },
       warning_diagnostic_visible = {
-        fg = "#ffae44",
+        -- fg = "#ffae44",
+        bg = "#470500",
         bold = true,
       },
       warning_diagnostic_selected = {

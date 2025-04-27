@@ -27,3 +27,4 @@ vim.opt.swapfile = false
 -- vim.opt.undodir = os.getenv("HOMEPATH") .. "/.nvim/undodir"
 -- vim.opt.undodir = "C:/Program Files/Git/usr/bin"
 vim.opt.undofile = true
+opt.winminwidth = 0

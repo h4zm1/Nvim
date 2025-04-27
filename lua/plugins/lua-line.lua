@@ -6,7 +6,7 @@ return {
       return os.date("%I:%M %p") -- 12-hour format with AM/PM
     end
     opts.sections.lualine_z = {
-      "location",
+      -- "location",
       { clock, color = { fg = "#f2b463" } },
     }
     opts.options = {

@@ -22,6 +22,7 @@ vim.keymap.set("n", "<localleader>", '<cmd>lua require("which-key").show("\\\\")
 keymap.set("n", "à", "(")
 keymap.set("n", "²", "<cmd>:Neotree toggle float<CR>")
 keymap.set("n", "<Space>K", "<cmd>:lua Snacks.dashboard() <CR>")
+keymap.set("n", "<BS>", "<C-w>w")
 -- New tab
 -- keymap.set("n", "te", ":tabedit")
 -- keymap.set("n", "<cmd>bNext<cr>", "[b")
