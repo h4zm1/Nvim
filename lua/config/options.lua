@@ -28,3 +28,7 @@ vim.opt.swapfile = false
 -- vim.opt.undodir = "C:/Program Files/Git/usr/bin"
 vim.opt.undofile = true
 opt.winminwidth = 0
+
+opt.wrap = true -- wrap long lines
+opt.breakindent = true -- wrapped lines continue visually indented
+opt.whichwrap = vim.o.whichwrap .. "<,>,[,],h,l" -- wrap cursor at end/start of lines
