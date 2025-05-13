@@ -23,7 +23,8 @@ keymap.set("n", "à", "(")
 keymap.set("n", "²", "<cmd>:Neotree toggle float<CR>")
 keymap.set("n", "<Space>K", "<cmd>:lua Snacks.dashboard() <CR>")
 keymap.set("n", "<BS>", "<C-w>w")
-
+-- html-css lsp seems to be taking the ggd keybind which is messing with gg one, can't have that
+vim.keymap.del("n", "ggd")
 -- New tab
 -- keymap.set("n", "te", ":tabedit")
 -- keymap.set("n", "<cmd>bNext<cr>", "[b")
@@ -54,21 +55,23 @@ local opts = { noremap = true, silent = true }
 
 -- Map <leader>fs (find style) to live_grep for the word under the cursor
 -- This function-based approach is generally more robust
-keymap2("n", "<leader>fs", function()
-  local word = vim.fn.expand("<cword>") -- Get the word under the cursor
-  if word == "" then
-    print("No word under cursor")
-    return
-  end
-  require("fzf-lua").live_grep({
-    search = word,
-    -- only search in .scss, .css files
-    -- rg_opts = "--iglob='*.scss' --iglob='*.css' --ignore-case",
-
-    -- or prioritize .scss/.css files in the sort
-    -- fzf_opts = {????},
-  })
-end, { desc = "FZF: Grep for word under cursor" })
+-- keymap2("n", "<leader>fs", function()
+--   local word = vim.fn.expand("<cword>") -- Get the word under the cursor
+--   if word == "" then
+--     print("No word under cursor")
+--     return
+--   end
+--   require("fzf-lua").live_grep({
+--     search = word,
+--     -- only search in .scss, .css files
+--     -- rg_opts = "--iglob='*.scss' --iglob='*.css' --ignore-case",
+--
+--     -- or prioritize .scss/.css files in the sort
+--     fzf_opts = { [ "--tiebreak" ] = "index" },
+--
+--     _rg_glob = [[--glob=*.{css,scss} --glob=!*]],
+--   })
+-- end, { desc = "FZF: Grep for word under cursor" })
 
 -- Diagnostics
 -- keymap.set("n", "<C-j>", function()

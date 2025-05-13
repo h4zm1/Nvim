@@ -1,4 +1,7 @@
 return {
+  "neovim/nvim-lspconfig",
+  opts = {},
+
   --   -- tools
   --   {
   --     "williamboman/mason.nvim",

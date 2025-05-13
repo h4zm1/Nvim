@@ -1,3 +1,20 @@
+local function smart_prev_buffer()
+  -- Get current buffer number before switching
+  local current_buf = vim.api.nvim_get_current_buf()
+
+  -- Switch to previous buffer
+  vim.cmd("BufferLineCyclePrev")
+
+  -- Get new buffer number after switching
+  local new_buf = vim.api.nvim_get_current_buf()
+
+  -- Check if the new buffer is open in any other windows
+  local wins = vim.fn.win_findbuf(new_buf)
+  if #wins > 1 then
+    -- If it is, switch again
+    smart_prev_buffer()
+  end
+end
 local function smart_next_buffer()
   -- Get current buffer number before switching
   local current_buf = vim.api.nvim_get_current_buf()
@@ -23,7 +40,7 @@ return {
     -- { "<C-²>", "<Cmd>BufferLineTogglePin<CR>", desc = "Next tab" },
     -- { "<Tab>", "<Cmd>BufferLineCycleNext<CR>", desc = "Next tab" },
     { "<Tab>", smart_next_buffer, desc = "Next tab" },
-    { "<S-Tab>", "<Cmd>BufferLineCyclePrev<CR>", desc = "Prev tab" },
+    { "<S-Tab>", smart_prev_buffer, desc = "Prev tab" },
   },
   opts = {
     options = {
