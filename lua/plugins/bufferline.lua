@@ -101,7 +101,7 @@ return {
       fill = {
         bg = "none",
       },
-      background = {},
+      background = { fg = "#7f7f7f" },
       indicator_selected = {
         fg = "#FF4444",
         bg = "#ff4444",
@@ -111,7 +111,7 @@ return {
       tab_separator = {},
       tab_separator_selected = {},
       tab_close = {},
-      close_button = {},
+      close_button = { fg = "#7f7f7f" },
       close_button_visible = {
         -- fg = "#fcb",
         bg = "#470500",

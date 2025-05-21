@@ -6,3 +6,16 @@
 --
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
+
+--
+--
+--
+--
+-- for some reason the treesitter context color changes didn't want to work inside cyberdream so i had to bring them here
+vim.api.nvim_create_autocmd("ColorScheme", {
+  pattern = "cyberdream",
+  callback = function()
+    vim.api.nvim_set_hl(0, "TreesitterContext", { bg = "NONE" })
+    vim.api.nvim_set_hl(0, "TreesitterContextLineNumber", { bg = "NONE" })
+  end,
+})
