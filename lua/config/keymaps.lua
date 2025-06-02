@@ -26,6 +26,7 @@ keymap.set("n", "<BS>", "<C-w>w")
 -- html-css lsp seems to be taking the ggd keybind which is messing with gg one, can't have that
 vim.keymap.del("n", "ggd")
 keymap.set("n", "<F2>", "<cmd>BufferLinePick<CR>")
+
 -- New tab
 -- keymap.set("n", "te", ":tabedit")
 -- keymap.set("n", "<cmd>bNext<cr>", "[b")

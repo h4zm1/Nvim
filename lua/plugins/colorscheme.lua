@@ -1,22 +1,19 @@
 return {
-  -- {
-  --   "craftzdog/solarized-osaka.nvim",
-  --   lazy = true,
-  --   priority = 1001,
-  --   opts = function()
-  --     return {
-  --       transparent = true,
-  --     }
-  --   end,
-  -- },
-
+  {
+    "craftzdog/solarized-osaka.nvim",
+    lazy = true,
+    priority = 1000,
+    opts = function()
+      return {
+        transparent = true,
+      }
+    end,
+  },
   {
     "scottmckendry/cyberdream.nvim",
     lazy = false,
-    priority = 1000,
     config = function()
       require("cyberdream").setup({
-        highlights = {},
         variant = "auto",
         transparent = true,
         italic_comments = true,
@@ -27,17 +24,15 @@ return {
 
         overrides = function(c)
           return {
-            --     TreesitterContext = { bg = "NONE", default = true },
-            --     TreesitterContextLineNumber = { bg = "NONE", default = true },
-            cursorline = { bg = c.bg },
-            cursorlinenr = { fg = c.magenta },
-            comment = { fg = "#696969" },
+            CursorLine = { bg = c.bg },
+            CursorLineNr = { fg = c.magenta },
+            Comment = { fg = "#696969" },
           }
         end,
         extensions = {
           cmp = false,
           blinkcmp = false,
-          treesitter = true,
+          treesitter = false,
         },
       })
 
