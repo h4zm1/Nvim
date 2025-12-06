@@ -10,6 +10,26 @@ return {
   },
   config = function()
     local api = require("nvim-tree.api")
+
+    local function open_in_explorer()
+      local node = api.tree.get_node_under_cursor()
+      local path = node.absolute_path
+      -- macOs: open file in default application in the background.
+      -- vim.fn.jobstart({ "open", path }, { detach = true })
+      -- Linux: open file in default application
+      -- vim.fn.jobstart({ "xdg-open", path }, { detach = true })
+
+      -- Windows: Without removing the file from the path, it opens in code.exe instead of explorer.exe
+      local p
+      local lastSlashIndex = path:match("^.+()\\[^\\]*$") -- Match the last slash and everything before it
+      if lastSlashIndex then
+        p = path:sub(1, lastSlashIndex - 1) -- Extract substring before the last slash
+      else
+        p = path -- If no slash found, return original path
+      end
+      vim.cmd("silent !start explorer " .. p)
+    end
+
     local function edit_or_open()
       local node = api.tree.get_node_under_cursor()
 
@@ -84,13 +104,13 @@ return {
         vim.keymap.set("n", "K", api.node.navigate.sibling.first, opts("First Sibling"))
         vim.keymap.set("n", "m", api.marks.toggle, opts("Toggle Bookmark"))
         vim.keymap.set("n", "o", api.node.open.edit, opts("Open"))
-        vim.keymap.set("n", "O", api.node.open.no_window_picker, opts("Open: No Window Picker"))
+        vim.keymap.set("n", "O", open_in_explorer, opts("Open: No Window Picker"))
         vim.keymap.set("n", "p", api.fs.paste, opts("Paste"))
         vim.keymap.set("n", "P", api.node.navigate.parent, opts("Parent Directory"))
         vim.keymap.set("n", "q", api.tree.close, opts("Close"))
         vim.keymap.set("n", "r", api.fs.rename, opts("Rename"))
         vim.keymap.set("n", "R", api.tree.reload, opts("Refresh"))
-        vim.keymap.set("n", "s", api.node.run.system, opts("Run System"))
+        -- vim.keymap.set("n", "s", api.node.run.system, opts("Run System"))
         vim.keymap.set("n", "S", api.tree.search_node, opts("Search"))
         vim.keymap.set("n", "U", api.tree.toggle_custom_filter, opts("Toggle Hidden"))
         vim.keymap.set("n", "W", api.tree.collapse_all, opts("Collapse"))

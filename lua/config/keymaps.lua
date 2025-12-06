@@ -14,7 +14,7 @@ keymap.set("n", "dw", 'vb"_d')
 -- Select all
 keymap.set("n", "<C-a>", "gg<S-v>G")
 -- keymap.set("n", "²", "<cmd>Neotree focus<cr>", { desc = "NeoTree focus" })
-
+vim.keymap.set("n", "X", "x", { noremap = true, silent = true })
 -- Jumplist
 keymap.set("n", "<C-m>", "<C-i>", opts)
 -- keymap.set("n", "z", "w")

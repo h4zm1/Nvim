@@ -13,7 +13,7 @@ return {
     "saghen/blink.cmp",
     -- event = "InsertEnter",
     -- dependencies = "rafamadriz/friendly-snippets",
-    -- version = "v0.*",
+    version = "*",
     opts = {
       completion = {
         ghost_text = { enabled = false },
